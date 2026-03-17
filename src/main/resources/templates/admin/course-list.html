@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin - Courses</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="simple-header">
+    <h1>Quản lý học phần</h1>
+    <div class="header-actions">
+        <a class="btn btn-primary" th:href="@{/admin/courses/new}">+ Create Course</a>
+        <a th:href="@{/home}">Back Home</a>
+    </div>
+</header>
+
+<main class="container">
+    <div class="alert success" th:if="${param.created}">Tạo học phần thành công.</div>
+    <div class="alert success" th:if="${param.updated}">Cập nhật học phần thành công.</div>
+    <div class="alert warning" th:if="${param.deleted}">Đã xóa học phần.</div>
+
+    <form class="search-form" th:action="@{/admin/courses}" method="get">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm kiếm theo tên học phần...">
+        <button type="submit" class="btn btn-primary">Tìm</button>
+    </form>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tên học phần</th>
+            <th>Tín chỉ</th>
+            <th>Giảng viên</th>
+            <th>Danh mục</th>
+            <th>Thao tác</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="course : ${coursePage.content}">
+            <td th:text="${course.id}"></td>
+            <td th:text="${course.name}"></td>
+            <td th:text="${course.credits}"></td>
+            <td th:text="${course.lecturer}"></td>
+            <td th:text="${course.category != null ? course.category.name : 'N/A'}"></td>
+            <td>
+                <a class="btn btn-small" th:href="@{'/admin/courses/' + ${course.id} + '/edit'}">Update</a>
+                <form th:action="@{'/admin/courses/' + ${course.id} + '/delete'}" method="post" style="display:inline">
+                    <button type="submit" class="btn btn-small btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="pagination" th:if="${coursePage.totalPages > 1}">
+        <a th:if="${!coursePage.first}" th:href="@{/admin/courses(page=${coursePage.number - 1}, keyword=${keyword})}">Prev</a>
+        <span th:each="i : ${#numbers.sequence(0, coursePage.totalPages - 1)}">
+            <a th:href="@{/admin/courses(page=${i}, keyword=${keyword})}" th:text="${i + 1}" th:classappend="${i == coursePage.number ? 'active' : ''}"></a>
+        </span>
+        <a th:if="${!coursePage.last}" th:href="@{/admin/courses(page=${coursePage.number + 1}, keyword=${keyword})}">Next</a>
+    </div>
+</main>
+</body>
+</html>

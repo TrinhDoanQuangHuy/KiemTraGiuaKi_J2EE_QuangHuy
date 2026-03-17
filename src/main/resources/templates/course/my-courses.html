@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Courses</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="simple-header my-courses-header">
+    <div>
+        <h1>My Courses</h1>
+        <p class="muted">Danh sách học phần bạn đã đăng ký</p>
+    </div>
+    <div class="header-actions">
+        <span class="badge badge-pill" th:text="${#lists.size(enrollments) + ' học phần'}"></span>
+        <a class="btn btn-link" th:href="@{/home}">Back Home</a>
+    </div>
+</header>
+
+<main class="container">
+    <section class="my-courses-grid" th:if="${!#lists.isEmpty(enrollments)}">
+        <article class="my-course-card" th:each="enrollment : ${enrollments}">
+            <img th:src="${enrollment.course.image != null && !enrollment.course.image.isBlank() ? enrollment.course.image : 'https://via.placeholder.com/800x400?text=Course+Image'}" alt="Course image">
+            <div class="my-course-body">
+                <div class="course-meta-row">
+                    <span class="meta-chip" th:text="${enrollment.course.category != null ? enrollment.course.category.name : 'Không phân loại'}"></span>
+                    <span class="meta-chip meta-chip-soft" th:text="${'Đăng ký: ' + enrollment.enrollDate}"></span>
+                </div>
+
+                <h3 th:text="${enrollment.course.name}"></h3>
+
+                <div class="course-facts">
+                    <p><strong>Tín chỉ:</strong> <span th:text="${enrollment.course.credits}"></span></p>
+                    <p><strong>Giảng viên:</strong> <span th:text="${enrollment.course.lecturer}"></span></p>
+                </div>
+
+                <div class="my-course-actions">
+                    <a class="btn btn-primary btn-small" th:href="@{'/courses/' + ${enrollment.course.id}}">Xem chi tiết</a>
+                    <a class="btn btn-link btn-small" th:href="@{/home}">Tìm thêm học phần</a>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="empty-state panel" th:if="${#lists.isEmpty(enrollments)}">
+        <h2>Bạn chưa đăng ký học phần nào</h2>
+        <p class="muted">Khám phá danh sách học phần và đăng ký ngay để bắt đầu học kỳ.</p>
+        <a class="btn btn-primary" th:href="@{/home}">Đi đến Home</a>
+    </section>
+</main>
+</body>
+</html>

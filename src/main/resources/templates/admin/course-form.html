@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${mode == 'create' ? 'Create Course' : 'Edit Course'}"></title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="simple-header">
+    <h1 th:text="${mode == 'create' ? 'Create Course' : 'Update Course'}"></h1>
+    <a th:href="@{/admin/courses}">Back</a>
+</header>
+
+<main class="container">
+    <form class="form-grid panel" th:action="${mode == 'create'} ? @{/admin/courses} : @{'/admin/courses/' + ${courseId}}"
+          th:object="${form}" method="post">
+        <label>Tên học phần
+            <input type="text" th:field="*{name}">
+            <small class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></small>
+        </label>
+
+        <label>Ảnh minh họa URL
+            <input type="text" th:field="*{image}">
+        </label>
+
+        <label>Số tín chỉ
+            <input type="number" min="1" th:field="*{credits}">
+            <small class="field-error" th:if="${#fields.hasErrors('credits')}" th:errors="*{credits}"></small>
+        </label>
+
+        <label>Giảng viên
+            <input type="text" th:field="*{lecturer}">
+            <small class="field-error" th:if="${#fields.hasErrors('lecturer')}" th:errors="*{lecturer}"></small>
+        </label>
+
+        <label>Danh mục
+            <select th:field="*{categoryId}">
+                <option value="">-- Chọn danh mục --</option>
+                <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+            </select>
+            <small class="field-error" th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}"></small>
+        </label>
+
+        <button type="submit" class="btn btn-primary" th:text="${mode == 'create' ? 'Create' : 'Update'}"></button>
+    </form>
+</main>
+</body>
+</html>

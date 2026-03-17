@@ -1,0 +1,95 @@
+<!doctype html>
+<html
+  lang="vi"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title th:text="${course.name} + ' | Course Detail'"></title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+    <header class="simple-header my-courses-header">
+      <div>
+        <h1>Chi Tiết Học Phần</h1>
+        <p class="muted">Thông tin đầy đủ của học phần</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-link" th:href="@{/home}">Back Home</a>
+        <a
+          class="btn btn-link"
+          sec:authorize="hasRole('STUDENT')"
+          th:href="@{/enroll/my-courses}"
+          >My Courses</a
+        >
+      </div>
+    </header>
+
+    <main class="container">
+      <article class="detail-layout panel">
+        <div class="detail-media">
+          <img
+            th:src="${course.image != null && !course.image.isBlank() ? course.image : 'https://via.placeholder.com/1000x600?text=Course'}"
+            alt="Course image"
+          />
+        </div>
+
+        <div class="detail-content">
+          <div class="course-meta-row">
+            <span
+              class="meta-chip"
+              th:text="${course.category != null ? course.category.name : 'Không phân loại'}"
+            ></span>
+            <span
+              class="meta-chip meta-chip-soft"
+              th:text="${course.credits + ' tín chỉ'}"
+            ></span>
+          </div>
+
+          <h2 th:text="${course.name}"></h2>
+          <p class="muted">
+            Học phần này giúp sinh viên nắm kiến thức nền tảng và vận dụng vào
+            bài tập thực tế.
+          </p>
+
+          <div class="detail-info-grid">
+            <div class="detail-info-item">
+              <h3>Giảng viên</h3>
+              <p th:text="${course.lecturer}"></p>
+            </div>
+            <div class="detail-info-item">
+              <h3>Mã học phần</h3>
+              <p th:text="${'CRS-' + course.id}"></p>
+            </div>
+          </div>
+
+          <div class="my-course-actions" sec:authorize="hasRole('STUDENT')">
+            <form
+              th:if="${!isEnrolled}"
+              th:action="@{'/enroll/' + ${course.id}}"
+              method="post"
+            >
+              <button type="submit" class="btn btn-primary">
+                Đăng ký học phần
+              </button>
+            </form>
+            <span th:if="${isEnrolled}" class="badge"
+              >Bạn đã đăng ký học phần này</span
+            >
+            <a class="btn btn-link" th:href="@{/enroll/my-courses}"
+              >Đến My Courses</a
+            >
+          </div>
+
+          <div class="my-course-actions" sec:authorize="isAnonymous()">
+            <a class="btn btn-primary" th:href="@{/login}"
+              >Đăng nhập để đăng ký</a
+            >
+          </div>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

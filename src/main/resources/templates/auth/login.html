@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng nhập</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="auth-page">
+    <div class="auth-card">
+        <h1>Đăng nhập hệ thống</h1>
+        <p class="muted">Course Registration Application</p>
+
+        <div class="alert success" th:if="${param.registered}">Đăng ký thành công. Hãy đăng nhập.</div>
+        <div class="alert error" th:if="${param.error}">Sai username hoặc password.</div>
+
+        <form th:action="@{/login}" method="post" class="form-grid">
+            <label>Username
+                <input type="text" name="username" required>
+            </label>
+            <label>Password
+                <input type="password" name="password" required>
+            </label>
+            <button type="submit" class="btn btn-primary">Đăng nhập</button>
+        </form>
+
+        <a class="btn btn-google" th:href="@{/oauth2/authorization/google}">Đăng nhập bằng Google</a>
+
+        <p class="footer-link">Chưa có tài khoản? <a th:href="@{/register}">Đăng ký ngay</a></p>
+        <p class="footer-link"><a th:href="@{/home}">Về trang Home</a></p>
+    </div>
+</div>
+</body>
+</html>
